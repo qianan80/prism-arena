@@ -1,5 +1,12 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://cdn.jsdelivr.net; img-src data:"><title>棱镜战场 · Prism Arena</title>
-<meta name="description" content="组建坦克小队，挑战 6.3 Astra，或与朋友同屏对战。随机迷宫、反弹炮火、9 种补给，最多 24 辆坦克同场交锋。">
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://cdn.jsdelivr.net; img-src data:"><title>坦克动荡 AI 对战 · 棱镜战场 | Prism Arena</title>
+<meta name="description" content="受《坦克动荡》（Tank Trouble）启发的非官方坦克对战小游戏。自定义 AI 阵容，观看 6.3 Astra 和 Claude 挑战 12 辆豆包，或与朋友同屏对战。最多 24 辆坦克，支持反弹射击、穿墙激光和战术回放。">
+<link rel="canonical" href="https://qianan80.github.io/prism-arena/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="棱镜战场 · Prism Arena">
+<meta property="og:title" content="坦克动荡 AI 对战 · 棱镜战场">
+<meta property="og:description" content="受《坦克动荡》（Tank Trouble）启发的非官方坦克对战小游戏。自定义 AI 阵容，观看 6.3 Astra 和 Claude 挑战 12 辆豆包，或与朋友同屏对战。最多 24 辆坦克，支持反弹射击、穿墙激光和战术回放。">
+<meta property="og:url" content="https://qianan80.github.io/prism-arena/">
 <meta name="theme-color" content="#0c0e11">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0NCIgZmlsbD0iI2MyZmE2MiI+PHBhdGggZD0iTTIgMzggMjEgNGg4bDUgOUgyNEwxMCAzOFptMTMgMCAxMS0yMGgxMGw0IDdIMzBsLTMgNmgxNmw0IDdaIi8+PHBhdGggZD0ibTMxIDQgOSAxIDYgMTEtOS0zeiIgZmlsbD0iI2Y5ZmZlZiIvPjwvc3ZnPg==">
 <style>
@@ -1162,10 +1169,23 @@ body:has(#play:disabled[data-empty]) #warn{color:var(--b)}
 }
 
 
+h1.brand{display:flex;align-items:center;gap:.38em;margin:0;line-height:1.24;white-space:nowrap}
+h1.brand em{color:var(--a);font-style:normal;letter-spacing:.04em}
+h1.brand span{letter-spacing:1.65px;font-size:12px}
+@media(max-width:940px){
+ h1.brand{font-size:20px}
+}
+@media(max-width:660px){
+ h1.brand{font-size:clamp(15px,4.5vw,19px);letter-spacing:.3px}
+}
+@media(max-width:395px){
+ nav #share span{display:none}
+ nav #share{margin-left:1px}
+}
 </style></head>
 <body><main>
 <header>
-<div class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="#c2fa62"><path d="M2 38 21 4h8l5 9H24L10 38Zm13 0 11-20h10l4 7H30l-3 6h16l4 7Z"/><path d="m31 4 9 1 6 11-9-3z" fill="#f9ffef"/></svg><div class="brand">棱镜战场</div><span>PRISM ARENA</span></div>
+<div class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" fill="#c2fa62"><path d="M2 38 21 4h8l5 9H24L10 38Zm13 0 11-20h10l4 7H30l-3 6h16l4 7Z"/><path d="m31 4 9 1 6 11-9-3z" fill="#f9ffef"/></svg><h1 class="brand">坦克动荡 <em>AI 对战</em> <span>棱镜战场 · PRISM ARENA</span></h1></div>
 <nav><button id="custom" aria-label="编写策略" title="编写策略"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>写策略</span></button>
 <button id="info" aria-label="玩法与来源" title="玩法与来源"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5q-4-3-10 1v13"/></svg><span>玩法与来源</span></button>
 <button id="share" aria-label="分享阵容" title="分享阵容"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 9H5a2 2 0 0 0-2 2v8q0 2 2 2h14q2 0 2-2v-8q0-2-2-2h-4M12 15V2m-5 5 5-5 5 5"/></svg><span>分享阵容</span></button></nav>
@@ -1244,7 +1264,7 @@ body:has(#play:disabled[data-empty]) #warn{color:var(--b)}
 <p>同一键盘同时按很多键，可能有按键无法识别。可以改键，也可在浏览器支持时连接标准手柄。按手柄任意键激活，依连接顺序对应 P1–P4，左摇杆或方向键驾驶，A 或右扳机开火。</p>
 <div class="spread"><small>改动自动保存在本机</small><button class="mini" id="keyreset">恢复默认按键</button></div></dialog>
 <dialog id="source"><div class="head"><h2>策略来源与玩法</h2><button id="close">关闭</button></div>
-<p class="aboutNote"><b>对战如何运行</b>　所有坦克都由本地程序或玩家操控，名称是游戏内的策略代号。「6.3 Astra」和 Mini、Lite、Scout、Nano、Micro 均为本游戏的内置策略。没有接入任何模型 API，战绩也不代表同名大模型的性能。</p>
+<p class="aboutNote"><b>棱镜战场</b>　这是一款受《坦克动荡》（Tank Trouble）启发的非官方独立游戏。所有坦克都由本地程序或玩家操控，名称是游戏内的策略代号。「6.3 Astra」和 Mini、Lite、Scout、Nano、Micro 均为本游戏的内置策略。没有接入任何模型 API，战绩也不代表同名大模型的性能。</p>
 <p><b>玩法设置</b>　可开启技能掉落或关闭缩圈。选「无缩圈」可自由设置时长。技能战开局就有补给，之后定时刷新。车身碰到图标即拾取。通常限时增益会立即生效，同款刷新持续时间。开启车名后，名字旁的小图标表示已获得的技能，限时增益下的短线表示剩余时间。蓝圈是一次性护盾，绿色箭头是加速，黄色和橙色弧线表示速射和散射，紫色范围内的敌弹会被脉冲清除。散射需要至少 3 格空余弹药，侧炮口紧贴墙壁时该侧停发。受伤或护盾破裂后会有 0.35 秒的炮击保护。缩圈淘汰无视血量、护盾和保护时间。</p>
 <p><b>一次性武器</b>　「激光战」只掉穿墙激光。也可以点「只掉武器」或逐个勾选。每辆坦克能带一件，留到本局下一炮，用后恢复普通开火。长按连发时拾取，请松开再按。特殊武器不占普通弹药，不受散射加成。玩家弹道线会显示激光路径，反弹可能击中自己时显示红色。</p>
 <p><b>穿墙激光</b>　沿炮口直线贯穿内墙和所有敌车，在外边界停止。<b>反弹激光</b>　沿墙反射最多 5 次，命中第一辆可伤害的坦克就停止。两种激光都能被护盾抵挡，脉冲无法消除光束。</p>
@@ -1274,7 +1294,7 @@ body:has(#play:disabled[data-empty]) #warn{color:var(--b)}
 <dialog id="newpilot"><div class="head"><h2>编写自己的策略</h2><button id="back">关闭</button></div>
 <p>下载本页的 HTML，交给编程助手并附上下面的指令。第一句可以换成你想尝试的打法。新策略保存在自己的游戏副本里。</p>
 <textarea id="taskText" spellcheck="false" readonly>请写一个擅长以少打多的坦克策略，优先躲开反弹的炮弹，再集中火力打最近的敌人。
-我附上了《棱镜战场》的 HTML。请阅读 arenaSim 和 BEGIN NATIVE PILOT 到 END NATIVE PILOT 的示例，新增一个独立的本地策略。保留现有策略和校验，使用新名称、新键名和独立工厂，在 models、order、pool、factoryCode 和阵容保存与读取中接入。保留所有玩家操控、多人和回放。允许同队重复选、不同阵营互打。不调用模型 API，不增加外部依赖。只在有依据时标注具体模型名。用新策略单挑、分队各跑一场，检查能移动、开火并结束。直接给我可双击打开的新 HTML 文件。</textarea>
+我附上了《坦克动荡 AI 对战 · 棱镜战场》的 HTML。请阅读 arenaSim 和 BEGIN NATIVE PILOT 到 END NATIVE PILOT 的示例，新增一个独立的本地策略。保留现有策略和校验，使用新名称、新键名和独立工厂，在 models、order、pool、factoryCode 和阵容保存与读取中接入。保留所有玩家操控、多人和回放。允许同队重复选、不同阵营互打。不调用模型 API，不增加外部依赖。只在有依据时标注具体模型名。用新策略单挑、分队各跑一场，检查能移动、开火并结束。直接给我可双击打开的新 HTML 文件。</textarea>
 <div class="row"><button id="copy" class="primary">复制指令</button><small id="copyState"></small></div>
 <details><summary>查看内置 Micro 的决策代码</summary><pre id="pilotSource"></pre></details>
 <p>对局只运行已经写好的程序。换策略需要改动游戏文件，「玩法与来源」下的文件选择框只接受列表中校验相符的原始脚本。</p></dialog>
