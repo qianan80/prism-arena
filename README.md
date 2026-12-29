@@ -1,6 +1,6 @@
-# 棱镜战场 · Prism Arena
+# 坦克动荡 AI 对战 · 棱镜战场 | Prism Arena
 
-在随机迷宫里摆一场坦克赛。让 6.3 Astra 和 Claude 迎战 12 辆豆包，或拉个朋友同屏对战。开局前可以改阵容、换地图、调规则，最多 24 辆坦克同时出战。
+《棱镜战场》是一款受《坦克动荡》（Tank Trouble）启发的非官方独立网页游戏。让 6.3 Astra 和 Claude 迎战 12 辆豆包，或拉个朋友同屏对战。开局前可以改阵容、换地图、调规则，最多 24 辆坦克同时出战。
 
 **[进入游戏](https://qianan80.github.io/prism-arena/)**　·　[直接载入 2 对 12](https://qianan80.github.io/prism-arena/#v1=WzIsW1syLDAsMV0sWzcsMSwxMl0sWzE1LDAsMV1dLFstMSwtMSwtMSwtMV0sMjM1NywxLDMsMCwyMCwxMiw2MCwxLDIsNCw1MTEsMSwxLDAsMSwxXQ)　·　[挑战一血激光对决](https://qianan80.github.io/prism-arena/#v1=WzIsW1sxNSwxLDFdXSxbMCwtMSwtMSwtMV0sMjM1NywxLDMsMCwxMyw4LDYwLDAsMSwyLDMyLDEsMSwxLDEsMV0)
 
